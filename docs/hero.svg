@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-labelledby="title desc">
+  <title id="title">AgentOS ProofGuard</title>
+  <desc id="desc">Never say done without proof. Local-first reliability for AI coding agents.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081222"/><stop offset="1" stop-color="#102837"/></linearGradient>
+    <linearGradient id="glow" x2="1" y2="1"><stop stop-color="#57f0d7"/><stop offset="1" stop-color="#21a7dc"/></linearGradient>
+    <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#264253" stroke-width="1" opacity=".25"/></pattern>
+  </defs>
+  <rect width="1280" height="460" rx="26" fill="url(#bg)"/>
+  <rect width="1280" height="460" rx="26" fill="url(#grid)"/>
+  <g transform="translate(78 78)">
+    <path d="M54 0 108 19v51c0 31-20 50-54 66C20 120 0 101 0 70V19Z" stroke="url(#glow)" stroke-width="5" fill="#163847"/>
+    <path d="m28 65 18 18 36-39" fill="none" stroke="#65f5da" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="217" y="115" fill="#73e8d7" font-size="24" font-weight="700" letter-spacing="3">AGENTOS / PROOFGUARD</text>
+    <text x="78" y="267" fill="#f3f8fa" font-size="49" font-weight="800">Never say done</text>
+    <text x="78" y="328" fill="#70f4da" font-size="49" font-weight="800">without proof.</text>
+    <text x="80" y="384" fill="#a4bdc8" font-size="23">LOCAL-FIRST RELIABILITY FOR AI CODING AGENTS</text>
+  </g>
+  <g transform="translate(727 124)" font-family="monospace">
+    <rect width="477" height="262" rx="18" fill="#070e19" stroke="#315064" stroke-width="2"/>
+    <circle cx="23" cy="24" r="5" fill="#f2797a"/><circle cx="41" cy="24" r="5" fill="#eac15e"/><circle cx="59" cy="24" r="5" fill="#55d5a5"/>
+    <path d="M1 43H476" stroke="#294250"/>
+    <text x="24" y="78" fill="#b9c9d0" font-size="18">$ proofguard gate</text>
+    <text x="24" y="117" fill="#fb9b9b" font-size="20" font-weight="bold">BLOCKED: stale evidence</text>
+    <text x="24" y="157" fill="#a0b7c5" font-size="17">$ proofguard run tests</text>
+    <text x="24" y="192" fill="#71e9c2" font-size="20">PASS</text>
+    <text x="24" y="229" fill="#71e9c2" font-size="20" font-weight="bold">VERIFIED ✓</text>
+  </g>
+</svg>

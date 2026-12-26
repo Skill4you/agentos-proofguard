@@ -1,11 +1,12 @@
 import json
 from pathlib import Path
 import subprocess
+import sqlite3
 import sys
 import tempfile
 import unittest
 from proofguard.core import (
-    GuardError, initialize, snapshot, run_check, gate, add_note, context, read_config
+    GuardError, initialize, snapshot, run_check, gate, add_note, context, read_config, connect
 )
 
 
@@ -137,6 +138,12 @@ class ProofGuardTests(unittest.TestCase):
         self.assertEqual(len(result["output_sha256"]), 64)
         db = (self.root / ".proofguard" / "evidence.sqlite3").read_bytes()
         self.assertNotIn(b"SENSITIVE_SAMPLE_9X", db)
+
+    def test_connection_closed_after_use(self):
+        with connect(self.root) as db:
+            db.execute("SELECT 1")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
 
     def test_bad_executable_fails_closed(self):
         self.configure(["proofguard-nonexistent-executable-zxc23"])

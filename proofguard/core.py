@@ -4,6 +4,7 @@ Not a sandbox or a tamper-proof attestation system. Only run checks you trust.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -13,7 +14,7 @@ import subprocess
 import tempfile
 import time
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 CONFIG = "proofguard.json"
 STATE = ".proofguard"
 MAX_FILES = 50_000
@@ -119,7 +120,8 @@ def snapshot(root: Path) -> str:
     return h.hexdigest()
 
 
-def connect(root: Path) -> sqlite3.Connection:
+@contextmanager
+def connect(root: Path):
     state = root / STATE
     if state.is_symlink():
         raise GuardError("Refusing symlinked state directory.")
@@ -127,21 +129,24 @@ def connect(root: Path) -> sqlite3.Connection:
     file = state / "evidence.sqlite3"
     if file.is_symlink():
         raise GuardError("Refusing symlinked evidence database.")
-    with sqlite3.connect(file, timeout=10) as db:
-        db.execute("""CREATE TABLE IF NOT EXISTS runs (
-            id INTEGER PRIMARY KEY, check_name TEXT NOT NULL, config_hash TEXT NOT NULL,
-            snapshot TEXT NOT NULL, result TEXT NOT NULL, exit_code INTEGER,
-            output_sha256 TEXT NOT NULL, duration_ms INTEGER NOT NULL,
-            created INTEGER NOT NULL
-        )""")
-        db.execute("""CREATE TABLE IF NOT EXISTS notes (
-            id INTEGER PRIMARY KEY, kind TEXT NOT NULL, body TEXT NOT NULL,
-            created INTEGER NOT NULL
-        )""")
-        db.execute("CREATE INDEX IF NOT EXISTS runs_lookup ON runs(check_name, id)")
     db = sqlite3.connect(file, timeout=10)
     db.row_factory = sqlite3.Row
-    return db
+    try:
+        with db:
+            db.execute("""CREATE TABLE IF NOT EXISTS runs (
+                id INTEGER PRIMARY KEY, check_name TEXT NOT NULL, config_hash TEXT NOT NULL,
+                snapshot TEXT NOT NULL, result TEXT NOT NULL, exit_code INTEGER,
+                output_sha256 TEXT NOT NULL, duration_ms INTEGER NOT NULL,
+                created INTEGER NOT NULL
+            )""")
+            db.execute("""CREATE TABLE IF NOT EXISTS notes (
+                id INTEGER PRIMARY KEY, kind TEXT NOT NULL, body TEXT NOT NULL,
+                created INTEGER NOT NULL
+            )""")
+            db.execute("CREATE INDEX IF NOT EXISTS runs_lookup ON runs(check_name, id)")
+            yield db
+    finally:
+        db.close()
 
 
 def initialize(root: Path) -> None:

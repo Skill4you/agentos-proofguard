@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — portability fix
+
+- Close every SQLite connection explicitly to prevent locked temporary databases on Windows.
+- Add a connection-closure regression test and keep raw unit-test diagnostics visible in CI.
+
 ## 0.1.0 — initial preview
 
 - Local CLI and SHA-256 snapshots for tracked and untracked non-ignored Git content.

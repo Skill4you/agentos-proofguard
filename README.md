@@ -6,7 +6,7 @@
 
 **The local-first reliability layer for AI coding agents.**
 
-[![Release](https://img.shields.io/badge/preview-v0.1.0-00BFA5)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/preview-v0.1.1-00BFA5)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](pyproject.toml)
 [![License](https://img.shields.io/badge/License-MIT-brightgreen)](LICENSE)
 [![Support](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%82%AC10%20%7C%20%E2%82%AC15%20%7C%20%E2%82%AC29-FFB000)](SUPPORT.md)

@@ -79,6 +79,7 @@ def read_config(root: Path) -> dict:
 
 def snapshot(root: Path) -> str:
     """Hash tracked and non-ignored untracked content, paths, and executable bits."""
+    root = root.resolve()
     names = sorted(set(git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\x00")) - {b""})
     if len(names) > MAX_FILES:
         raise GuardError("Snapshot exceeds file count safety limit.")

@@ -106,7 +106,7 @@ proofguard note decision "Use existing public API; no breaking changes."
 proofguard context --max-chars 4000
 ```
 
-If a check fails twice on unchanged inputs, the second run is blocked. Correct the inputs, or intentionally retry using `proofguard run tests --retry`. If files change after the pass, rerun checks before completion.
+After a failed check, a second attempt on unchanged inputs is blocked. Correct the inputs, or intentionally retry using `proofguard run tests --retry`. If files change after the pass, rerun checks before completion.
 
 ### Use with coding agents
 

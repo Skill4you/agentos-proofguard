@@ -122,6 +122,10 @@ class ProofGuardTests(unittest.TestCase):
         with self.assertRaises(GuardError):
             add_note(self.root, "command", "anything")
 
+    def test_noncanonical_root_resolves_before_containment_check(self):
+        alternate = self.root / ".." / self.root.name
+        self.assertEqual(snapshot(alternate), snapshot(self.root))
+
     def test_ignore_untracked_gitignored(self):
         (self.root / ".gitignore").write_text("ignored.txt\n")
         before = snapshot(self.root)

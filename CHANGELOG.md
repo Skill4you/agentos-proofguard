@@ -2,6 +2,7 @@
 
 ## 0.1.1 — portability fix
 
+- Normalize repository roots before checking path containment (Windows temporary-directory aliases).
 - Close every SQLite connection explicitly to prevent locked temporary databases on Windows.
 - Add a connection-closure regression test and keep raw unit-test diagnostics visible in CI.
 
